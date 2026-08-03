@@ -9,6 +9,7 @@ export interface CharacterDetailVm {
   location: string;
   image: string;
   episodesCount: number;
+  bestSentence?: string;
 }
 
 export const createEmptyCharacterDetail = (): CharacterDetailVm => ({
@@ -22,4 +23,5 @@ export const createEmptyCharacterDetail = (): CharacterDetailVm => ({
   location: "",
   image: "",
   episodesCount: 0,
+  bestSentence: "",
 });

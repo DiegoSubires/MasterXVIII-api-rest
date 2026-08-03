@@ -5,13 +5,29 @@ import classes from "./character-detail.module.scss";
 interface Props {
   character: CharacterDetailVm;
   onBack: () => void;
+  onSave: (character: CharacterDetailVm) => void;
 }
 
 export const CharacterDetailComponent: React.FC<Props> = ({
   character,
   onBack,
+  onSave,
 }) => {
-  const statusClass = character.status.toLowerCase();
+  const [formData, setFormData] = React.useState<CharacterDetailVm>(character);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({
+      ...formData,
+      bestSentence: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSave(formData);
+  };
+
+  const statusClass = formData.status.toLowerCase();
 
   return (
     <div className={classes.characterDetailContainer}>
@@ -20,36 +36,54 @@ export const CharacterDetailComponent: React.FC<Props> = ({
       </button>
 
       <div className={classes.detailCard}>
-        <img src={character.image} alt={character.name} />
+        <img src={formData.image} alt={formData.name} />
         <div className={classes.info}>
-          <h2>{character.name}</h2>
+          <h2>{formData.name}</h2>
           <span
             className={`${classes.statusBadge} ${classes[statusClass] || ""}`}
           >
-            {character.status}
+            {formData.status}
           </span>
 
           <div className={classes.infoRow}>
             <p>
-              <strong>Especie:</strong> {character.species}
+              <strong>Especie:</strong> {formData.species}
             </p>
             <p>
-              <strong>Género:</strong> {character.gender}
+              <strong>Género:</strong> {formData.gender}
             </p>
             <p>
-              <strong>Tipo:</strong> {character.type}
+              <strong>Tipo:</strong> {formData.type}
             </p>
             <p>
-              <strong>Origen:</strong> {character.origin}
+              <strong>Origen:</strong> {formData.origin}
             </p>
             <p>
-              <strong>Ubicación actual:</strong> {character.location}
+              <strong>Ubicación actual:</strong> {formData.location}
             </p>
             <p>
               <strong>Episodios en los que aparece:</strong>{" "}
-              {character.episodesCount}
+              {formData.episodesCount}
             </p>
           </div>
+
+          <form onSubmit={handleSubmit} className={classes.formContainer}>
+            <label htmlFor="bestSentence">
+              <strong>Frase célebre:</strong>
+            </label>
+            <div className={classes.inputGroup}>
+              <input
+                id="bestSentence"
+                type="text"
+                value={formData.bestSentence ?? ""}
+                onChange={handleChange}
+                placeholder="Introduce una frase célebre..."
+              />
+              <button type="submit" className={classes.btnSave}>
+                Guardar
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>

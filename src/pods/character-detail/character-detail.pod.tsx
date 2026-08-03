@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getCharacterDetail } from "@/pods/character-list/api/character-list.api";
-import { mapCharacterDetailFromApiToVm } from "./character-detail.mapper";
+import { getCharacter, saveCharacter } from "./api/character-detail.api";
+import type { CharacterDetailApi } from "./api/character-detail.api-model";
+import {
+  mapCharacterFromApiToVm,
+  mapCharacterFromVmToApi,
+} from "./character-detail.mapper";
 import {
   type CharacterDetailVm,
   createEmptyCharacterDetail,
@@ -11,33 +15,41 @@ import { CharacterDetailComponent } from "./character-detail.component";
 export const CharacterDetailPod: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [character, setCharacter] = useState<CharacterDetailVm>(
+
+  const [characterVm, setCharacterVm] = React.useState<CharacterDetailVm>(
     createEmptyCharacterDetail(),
   );
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [rawApiData, setRawApiData] = React.useState<CharacterDetailApi | null>(
+    null,
+  );
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (id) {
-      getCharacterDetail(id)
-        .then((data) => {
-          setCharacter(mapCharacterDetailFromApiToVm(data));
-        })
-        .catch((err) => console.error("Error al obtener personaje:", err))
-        .finally(() => setIsLoading(false));
+      getCharacter(id).then((apiData) => {
+        setRawApiData(apiData);
+        setCharacterVm(mapCharacterFromApiToVm(apiData));
+      });
     }
   }, [id]);
 
-  const handleBack = () => {
-    navigate("/");
+  const handleSave = async (updatedVm: CharacterDetailVm) => {
+    if (!rawApiData) return;
+
+    const apiToSave = mapCharacterFromVmToApi(updatedVm, rawApiData);
+    const success = await saveCharacter(apiToSave);
+
+    if (success) {
+      alert("¡Frase guardada correctamente en el servidor Mock!");
+      navigate("/characters");
+    }
   };
 
-  if (isLoading) {
-    return (
-      <h2 style={{ textAlign: "center", marginTop: "2rem" }}>
-        Cargando detalle...
-      </h2>
-    );
-  }
-
-  return <CharacterDetailComponent character={character} onBack={handleBack} />;
+  return (
+    <CharacterDetailComponent
+      key={characterVm.id}
+      character={characterVm}
+      onBack={() => navigate("/characters")}
+      onSave={handleSave}
+    />
+  );
 };
