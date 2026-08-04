@@ -6,6 +6,7 @@ import type {
 } from "./character-list.api-model";
 import { apiClient } from "@/core/api/axios-client";
 import { graphqlClient } from "@/core/api/graphql.client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 
 // ==========================================
 // 1. MÉTODO REST (AXIOS)
@@ -67,5 +68,36 @@ export const getCharacterListGraphQL = async (
   return data.characters;
 };
 
+// ==========================================
+// 3. MÉTODO GRAPHQL (CON LIBRERÍA APOLLO CLIENT)
+// ==========================================
+
+export const getCharacterListGraphQLApollo: TypedDocumentNode<
+  GetCharactersGraphQLResponse,
+  GetCharactersGraphQLVariables
+> = gql`
+  query GetCharacterList($page: Int, $name: String) {
+    characters(page: $page, filter: { name: $name }) {
+      info {
+        count
+        pages
+        next
+        prev
+      }
+      results {
+        id
+        name
+        status
+        species
+        image
+        gender
+        origin {
+          name
+        }
+      }
+    }
+  }
+`;
+
 // --- Exportación por defecto/principal utilizada por el Pod ---
-export const getCharacterList = getCharacterListGraphQL;
+export const getCharacterList = getCharacterListGraphQLApollo;

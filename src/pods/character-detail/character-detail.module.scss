@@ -27,6 +27,7 @@
   border-radius: 12px;
   overflow: hidden;
   display: flex;
+  align-items: stretch;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 
   @media (max-width: 650px) {
@@ -35,12 +36,13 @@
 
   img {
     width: 320px;
-    height: 320px;
+    align-self: stretch;
     object-fit: cover;
+    flex-shrink: 0;
 
     @media (max-width: 650px) {
       width: 100%;
-      height: auto;
+      height: 300px;
     }
   }
 }

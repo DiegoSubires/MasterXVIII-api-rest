@@ -1,4 +1,4 @@
-const GRAPHQL_URL = "/graphql";
+const GRAPHQL_URL = "https://rickandmortyapi.com/graphql";
 
 interface GraphqlProps<Variables> {
   query: string;

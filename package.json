@@ -11,7 +11,9 @@
     "start:mock": "json-server --watch server/db.json --port 3000"
   },
   "dependencies": {
+    "@apollo/client": "^4.2.9",
     "axios": "^1.19.0",
+    "graphql": "^16.14.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2"
