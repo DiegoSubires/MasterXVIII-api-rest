@@ -1,75 +1,72 @@
-# React + TypeScript + Vite
+# Rick & Morty Explorer 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto desarrollado para la práctica de **API REST & GraphQL** con React, TypeScript y Vite. La aplicación permite explorar el universo de Rick y Morty, paginar personajes y guardar frases célebres personalizadas localmente.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Enfoque de la Práctica
 
-## React Compiler
+El objetivo principal ha sido aprender a consumir servicios web bajo **tres metodologías de arquitectura distintas**, integrando además un servidor Mock local para la persistencia de datos propia (`bestSentence`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **REST (Axios):** Consumo del endpoint REST oficial de Rick & Morty combinado con peticiones a un servidor `json-server` local.
+2. **GraphQL (Fetch Nativo):** Peticiones `POST` manuales utilizando la API nativa de JavaScript hacia el endpoint de GraphQL.
+3. **GraphQL (Apollo Client):** Uso del cliente oficial de Apollo con sus hooks (`useQuery`) e integración tipada con `TypedDocumentNode`.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🔀 Estructura de Ramas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+El repositorio está organizado en las siguientes ramas para facilitar la revisión de cada metodología:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Rama                    | Descripción                                                                  |
+| :---------------------- | :--------------------------------------------------------------------------- |
+| `main`                  | Código base y documentación global del repositorio.                          |
+| `feature/rest`          | Implementación del consumo mediante **REST** con Axios.                      |
+| `feature/graphql-fetch` | Implementación de **GraphQL** mediante `fetch` nativo.                       |
+| `feature/apollo`        | Implementación activa con **Apollo Client** y tipado estricto.               |
+| `feature/challenges`    | Resolución de los **desafíos y retos opcionales** propuestos en la práctica. |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## ⚙️ Instalación y Puesta en Marcha
+
+### 1. Requisitos Previos
+
+- Node.js (v18 o superior)
+- npm o pnpm
+
+### 2. Instalación de dependencias
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Ejecutar la aplicación en desarrollo
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Lanza tanto el servidor de Vite como el servidor Mock (json-server) para la persistencia local:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Bash
 
+# Servidor de desarrollo (Frontend)
+
+```bash
+npm run dev
 ```
+
+# Servidor Mock local (JSON Server en puerto 3000)
+
+```bash
+npm run start:mock
+```
+
+## 🛠️ Tecnologías Utilizadas
+
+Frontend: React 19, TypeScript, Vite.
+
+Estilos: SCSS Modules.
+
+GraphQL: Apollo Client, @apollo/client/react.
+
+REST & Mocking: Axios, JSON Server.
+
+Routing: React Router DOM v7.
