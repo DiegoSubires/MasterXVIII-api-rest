@@ -47,13 +47,13 @@ Lanza tanto el servidor de Vite como el servidor Mock (json-server) para la pers
 
 Bash
 
-# Servidor de desarrollo (Frontend)
+Servidor de desarrollo (Frontend)
 
 ```bash
 npm run dev
 ```
 
-# Servidor Mock local (JSON Server en puerto 3000)
+Servidor Mock local (JSON Server en puerto 3000)
 
 ```bash
 npm run start:mock
