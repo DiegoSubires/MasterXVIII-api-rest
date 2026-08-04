@@ -1,6 +1,7 @@
 import axios from "axios";
 import { graphqlClient } from "@/core/api/graphql.client";
 import type { CharacterDetailApi } from "./character-detail.api-model";
+import { gql, type TypedDocumentNode } from "@apollo/client/core/index.js";
 
 const REST_URL = "http://localhost:3000/characters";
 
@@ -78,11 +79,58 @@ export const getCharacterGraphQL = async (
   return data.character;
 };
 
+// ==========================================
+// 3. MÉTODO GRAPHQL (APOLLO CLIENT - TYPED DOCUMENT NODE)
+// ==========================================
+export const getCharacterGraphQLApollo: TypedDocumentNode<
+  GetCharacterGraphQLResponse,
+  GetCharacterVariables
+> = gql`
+  query GetCharacterDetail($id: ID!) {
+    character(id: $id) {
+      id
+      name
+      status
+      species
+      type
+      gender
+      origin {
+        name
+      }
+      location {
+        name
+      }
+      image
+      episode {
+        id
+      }
+    }
+  }
+`;
+
+// Helper para combinar los datos obtenidos de Apollo con el `bestSentence` local de json-server
+export const getLocalBestSentence = async (id: string): Promise<string> => {
+  try {
+    const localResponse = await axios.get<CharacterDetailApi>(
+      `${REST_URL}/${id}`,
+      { validateStatus: (status) => status < 500 },
+    );
+
+    if (localResponse.status === 404) {
+      return "";
+    }
+
+    return localResponse.data?.bestSentence ?? "";
+  } catch {
+    return "";
+  }
+};
+
 // Seleccionamos GraphQL como exportación principal de lectura
 export const getCharacter = getCharacterGraphQL;
 
 // ==========================================
-// 3. GUARDADO LOCAL (PUT REST)
+// 4. GUARDADO LOCAL (PUT REST)
 // ==========================================
 export const saveCharacter = async (
   character: CharacterDetailApi,

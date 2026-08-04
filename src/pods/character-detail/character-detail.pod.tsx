@@ -23,26 +23,54 @@ export const CharacterDetailPod: React.FC = () => {
     null,
   );
 
+  // 1. Inicializamos en true si hay un id presente
+  const [loading, setLoading] = React.useState<boolean>(Boolean(id));
+
   React.useEffect(() => {
+    let isMounted = true;
+
     if (id) {
-      getCharacter(id).then((apiData) => {
-        setRawApiData(apiData);
-        setCharacterVm(mapCharacterFromApiToVm(apiData));
-      });
+      // 2. Eliminamos la línea setLoading(true); de aquí para evitar el render en cascada
+      getCharacter(id)
+        .then((apiData) => {
+          if (isMounted && apiData) {
+            setRawApiData(apiData);
+            setCharacterVm(mapCharacterFromApiToVm(apiData));
+          }
+        })
+        .catch((error) => {
+          console.error("Error al cargar el personaje:", error);
+        })
+        .finally(() => {
+          if (isMounted) setLoading(false);
+        });
     }
+
+    return () => {
+      isMounted = false;
+    };
   }, [id]);
 
   const handleSave = async (updatedVm: CharacterDetailVm) => {
     if (!rawApiData) return;
 
-    const apiToSave = mapCharacterFromVmToApi(updatedVm, rawApiData);
-    const success = await saveCharacter(apiToSave);
+    try {
+      const apiToSave = mapCharacterFromVmToApi(updatedVm, rawApiData);
+      const success = await saveCharacter(apiToSave);
 
-    if (success) {
-      alert("¡Frase guardada correctamente en el servidor Mock!");
-      navigate("/characters");
+      if (success) {
+        setCharacterVm(updatedVm);
+
+        alert("¡Frase guardada correctamente!");
+      }
+    } catch (error) {
+      console.error("Error al guardar la frase:", error);
     }
   };
+
+  if (loading) {
+    return <div style={{ color: "#fff", padding: "2rem" }}>Cargando...</div>;
+  }
 
   return (
     <CharacterDetailComponent
