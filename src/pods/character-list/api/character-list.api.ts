@@ -1,15 +1,25 @@
 import type {
   CharacterApi,
   CharacterResponseApi,
+  GetCharactersGraphQLResponse,
+  GetCharactersGraphQLVariables,
 } from "./character-list.api-model";
 import { apiClient } from "@/core/api/axios-client";
 import { graphqlClient } from "@/core/api/graphql.client";
 
-// --- Implementación mediante REST API (Axios) ---
+// ==========================================
+// 1. MÉTODO REST (AXIOS)
+// ==========================================
+
 // Obtener la lista de personajes
-export const getCharacterListRest = async (): Promise<CharacterApi[]> => {
-  const { data } = await apiClient.get<CharacterResponseApi>("/character");
-  return data.results; // Devuelve directamente el array 'results'
+export const getCharacterListRest = async (
+  page: number = 1,
+  name: string = "",
+): Promise<CharacterResponseApi> => {
+  const { data } = await apiClient.get<CharacterResponseApi>("/character", {
+    params: { page, name },
+  });
+  return data;
 };
 
 // Obtener un personaje por su ID (para el pod de detalle)
@@ -18,17 +28,23 @@ export const getCharacterDetail = async (id: string): Promise<CharacterApi> => {
   return data;
 };
 
-// --- Implementación mediante GraphQL (Fetch nativo) ---
-interface GetCharactersGraphQLResponse {
-  characters: {
-    results: CharacterApi[];
-  };
-}
+// ==========================================
+// 2. MÉTODO GRAPHQL (FETCH NATIVO)
+// ==========================================
 
-export const getCharacterListGraphQL = async (): Promise<CharacterApi[]> => {
+export const getCharacterListGraphQL = async (
+  page: number = 1,
+  name: string = "",
+): Promise<CharacterResponseApi> => {
   const query = `
-    query {
-      characters {
+    query($page: Int, $name: String) {
+      characters(page: $page, filter: { name: $name }) {
+        info {
+          count
+          pages
+          next
+          prev
+        }
         results {
           id
           name
@@ -39,8 +55,16 @@ export const getCharacterListGraphQL = async (): Promise<CharacterApi[]> => {
       }
     }
   `;
-  const data = await graphqlClient<GetCharactersGraphQLResponse>({ query });
-  return data.characters.results;
+
+  const data = await graphqlClient<
+    GetCharactersGraphQLResponse,
+    GetCharactersGraphQLVariables
+  >({
+    query,
+    variables: { page, name },
+  });
+
+  return data.characters;
 };
 
 // --- Exportación por defecto/principal utilizada por el Pod ---

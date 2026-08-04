@@ -7,3 +7,12 @@ export interface CharacterVm {
   gender: string;
   origin: string;
 }
+
+export interface CharacterListVm {
+  characters: CharacterVm[];
+  info: {
+    count: number;
+    pages: number;
+    currentPage: number;
+  };
+}
