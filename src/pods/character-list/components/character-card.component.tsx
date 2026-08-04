@@ -16,6 +16,11 @@ export const CharacterCard: React.FC<Props> = ({ character, onSelect }) => {
       onClick={() => onSelect(character.id)}
       role="button"
       tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          onSelect(character.id);
+        }
+      }}
     >
       <img src={character.image} alt={character.name} />
       <div className={classes.cardContent}>

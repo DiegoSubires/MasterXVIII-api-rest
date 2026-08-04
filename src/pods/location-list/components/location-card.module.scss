@@ -1,0 +1,31 @@
+.locationCard {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid #333;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #ff9800;
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    color: #fff;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: 0.4rem 0;
+    color: #ccc;
+    font-size: 0.95rem;
+
+    strong {
+      color: #ff9800;
+    }
+  }
+}

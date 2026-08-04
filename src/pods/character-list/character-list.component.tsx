@@ -5,24 +5,63 @@ import classes from "./character-list.module.scss";
 
 interface Props {
   characters: CharacterVm[];
-  onSelectCharacter: (id: string) => void;
+  currentPage: number;
+  totalPages: number;
+  searchTerm: string;
+  onSearchChange: (term: string) => void;
+  onPageChange: (newPage: number) => void;
+  onCharacterClick: (id: string) => void;
 }
 
 export const CharacterListComponent: React.FC<Props> = ({
   characters,
-  onSelectCharacter,
+  currentPage,
+  totalPages,
+  searchTerm,
+  onSearchChange,
+  onPageChange,
+  onCharacterClick,
 }) => {
   return (
     <div className={classes.characterListContainer}>
-      <h1>Personajes de Rick y Morty</h1>
+      {/* BARRA DE BÚSQUEDA */}
+      <div className={classes.searchBar}>
+        <input
+          type="text"
+          placeholder="Buscar personaje por nombre..."
+          value={searchTerm}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
+      </div>
+
+      {/* REJILLA DE PERSONAJES */}
       <div className={classes.gridContainer}>
         {characters.map((character) => (
           <CharacterCard
             key={character.id}
             character={character}
-            onSelect={onSelectCharacter}
+            onSelect={onCharacterClick}
           />
         ))}
+      </div>
+
+      {/* CONTROLES DE PAGINACIÓN */}
+      <div className={classes.pagination}>
+        <button
+          disabled={currentPage <= 1}
+          onClick={() => onPageChange(currentPage - 1)}
+        >
+          ← Anterior
+        </button>
+        <span>
+          Página {currentPage} de {totalPages || 1}
+        </span>
+        <button
+          disabled={currentPage >= totalPages}
+          onClick={() => onPageChange(currentPage + 1)}
+        >
+          Siguiente →
+        </button>
       </div>
     </div>
   );
