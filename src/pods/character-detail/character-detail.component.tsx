@@ -36,7 +36,12 @@ export const CharacterDetailComponent: React.FC<Props> = ({
       </button>
 
       <div className={classes.detailCard}>
-        <img src={formData.image} alt={formData.name} />
+        {formData.image ? (
+          <img src={formData.image} alt={formData.name} />
+        ) : (
+          <div className={classes.placeholderImage} />
+        )}
+
         <div className={classes.info}>
           <h2>{formData.name}</h2>
           <span

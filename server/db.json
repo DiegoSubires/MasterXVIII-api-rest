@@ -7,8 +7,12 @@
       "species": "Human",
       "type": "",
       "gender": "Male",
-      "origin": { "name": "Earth (C-137)" },
-      "location": { "name": "Citadel of Ricks" },
+      "origin": {
+        "name": "Earth (C-137)"
+      },
+      "location": {
+        "name": "Citadel of Ricks"
+      },
       "image": "https://rickandmortyapi.com/api/character/avatar/1.jpeg",
       "episode": [],
       "bestSentence": "Wubba Lubba Dub Dub!"
@@ -20,11 +24,15 @@
       "species": "Human",
       "type": "",
       "gender": "Male",
-      "origin": { "name": "unknown" },
-      "location": { "name": "Citadel of Ricks" },
+      "origin": {
+        "name": "unknown"
+      },
+      "location": {
+        "name": "Citadel of Ricks"
+      },
       "image": "https://rickandmortyapi.com/api/character/avatar/2.jpeg",
       "episode": [],
-      "bestSentence": "Oh jeez, Rick!"
+      "bestSentence": "Oh jeez, "
     },
     {
       "id": 3,
@@ -91,8 +99,12 @@
         "name": "Abadango"
       },
       "image": "https://rickandmortyapi.com/api/character/avatar/6.jpeg",
-      "episode": [],
-      "bestSentence": "Bow down to royalty!"
+      "episode": [
+        {
+          "id": "27"
+        }
+      ],
+      "bestSentence": "Bow down "
     }
   ]
 }
